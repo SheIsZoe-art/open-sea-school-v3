@@ -11,6 +11,16 @@ function stats(m) {
 }
 function launch(i) {
   currentIndex = i;
+  const m = currentGame(),
+    track = "recent-" + data.lang;
+  data.notes[track] = [
+    m.type,
+    ...String(data.notes[track] || "")
+      .split(",")
+      .filter(Boolean),
+  ]
+    .slice(0, 5)
+    .join(",");
   data.notes["last-" + data.lang] = currentGame().id;
   playMode = "play";
   go("game");
@@ -89,6 +99,13 @@ function game() {
         btn(label, "switchBoard('" + ["play", "sprint", "free"][i] + "')", !i),
       )
       .join("") +
+    (["sort", "order", "pairs"].includes(m.type)
+      ? btn(
+          tr("Corriger Pince", "Correct Claw"),
+          "switchBoard('repair')",
+          false,
+        )
+      : "") +
     btn(art("captain") + tr("Comprendre", "Understand"), "showTutor()") +
     "</div><div id=mission role=status>" +
     tr("Préparation du plateau…", "Preparing the board…") +
@@ -142,25 +159,30 @@ function updateBar(round) {
     .forEach((b, i) =>
       b.setAttribute(
         "aria-pressed",
-        playMode === ["play", "sprint", "free"][i],
+        playMode === ["play", "sprint", "free", "repair"][i],
       ),
     );
   $("mission").hidden = playMode === "play";
   $("mission").textContent =
-    playMode === "sprint"
-      ? tr("Manche ", "Round ") +
-        round +
-        " / 3 · " +
-        tr(
-          "Réussis les trois pour remporter une coupe.",
-          "Win all three to earn a cup.",
+    playMode === "repair"
+      ? tr(
+          "Pince a fait une erreur. Inspecte le plateau avant de le modifier.",
+          "Claw made a mistake. Inspect the board before changing it.",
         )
-      : playMode === "free"
-        ? tr("Création libre · sans score", "Free creation · unscored")
-        : tr(
-            "Essaie librement. Tu peux annuler une action ou demander un indice.",
-            "Experiment freely. Undo a move or ask for a hint.",
-          );
+      : playMode === "sprint"
+        ? tr("Manche ", "Round ") +
+          round +
+          " / 3 · " +
+          tr(
+            "Réussis les trois pour remporter une coupe.",
+            "Win all three to earn a cup.",
+          )
+        : playMode === "free"
+          ? tr("Création libre · sans score", "Free creation · unscored")
+          : tr(
+              "Essaie librement. Tu peux annuler une action ou demander un indice.",
+              "Experiment freely. Undo a move or ask for a hint.",
+            );
 }
 window.addEventListener("message", (e) => {
   if (
@@ -181,6 +203,7 @@ window.addEventListener("message", (e) => {
     playMode = mode;
     updateBar(round);
   }
+  if (kind === "vary") surprise(currentGame().g);
   if (kind === "next") advanceGame();
   if (kind === "result") {
     const m = currentGame(),
@@ -202,3 +225,16 @@ window.addEventListener("message", (e) => {
     $("score").textContent = statsText(m);
   }
 });
+// A fresh interaction from the same age band, favouring games not yet won.
+function surprise(g) {
+  const recent = String(data.notes["recent-" + data.lang] || "").split(",");
+  const pool = catalog[data.lang].filter(
+    (m) => (g === "" || m.g === Number(g)) && !recent.includes(m.type),
+  );
+  const fresh = pool.filter((m) => !stats(m)[1]);
+  const choices = fresh.length ? fresh : pool;
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const family = pick([...new Set(choices.map((m) => m.type))]);
+  const m = pick(choices.filter((x) => x.type === family));
+  if (m) launch(catalog[data.lang].indexOf(m));
+}

@@ -6,6 +6,14 @@
 
 **English** · Download and extract the archive, open the top-level **index.html**, then choose English. Pick one of ten workshops or open Courses to browse 810 V2 activities. The log stays in the current browser. Use Export before changing device or folder. Importing a full V3 backup replaces the current log after confirmation.
 
+## Alpha 4 · [Le chant de la baie](https://sheiszoe-art.github.io/open-sea-school-v3/?v=4#baie)
+
+Commence par le quai ou les balises. Équilibre la grue, repère Mila à partir des distances mesurées, programme un itinéraire puis réponds à sa mélodie. La baie propose neuf variantes de la même aventure, chacune avec des mesures, un parcours et une mélodie. Le dernier atelier permet de composer une chanson. Les quatre étapes et la chanson sont enregistrées dans le carnet local par langue. Le son est facultatif. La grue représente un levier idéal, son inclinaison indique le sens du déséquilibre. Les balises fournissent des distances simulées. Le dialogue musical des baleines est une fiction.
+
+**Tous les cours → Surprends-moi** privilégie les activités encore à réussir, respecte la tranche d’âge sélectionnée et évite les cinq dernières familles de jeux. Ce tirage peut changer de matière. **Corriger Pince** est disponible directement et en deuxième manche des défis d’association, de classement et de remise en ordre. La première erreur indique un élément à vérifier. L’essai suivant donne une piste plus précise.
+
+**English** · Help Mila find her mother. Balance the crane, combine distance readings, program the crossing and transpose a tune. Switch to English from the menu. In All courses, Surprise me alternates interaction types across subjects. Correct Claw lets you repair a near-solution in matching, sorting and ordering activities.
+
 ## Alpha 3 · Retour sur le campus
 
 Choisis une tranche d’âge facultative et touche une des neuf matières illustrées. Le catalogue présente dix jeux à la fois et garde les filtres au retour du plateau. Sur téléphone, ouvre **Menu** pour retrouver les dix escales, les aventures et le carnet. Le bouton **Rejouer** démarre une nouvelle partie du dernier cours consulté.

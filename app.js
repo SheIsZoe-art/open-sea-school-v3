@@ -79,6 +79,7 @@ function render() {
   $("nav").innerHTML = menu();
   document.body.dataset.view = page;
   $("app").innerHTML = {
+    bay: Bay.main,
     workshops,
     home,
     lesson: teach,
@@ -248,6 +249,7 @@ function library() {
     "<h1>" +
     tr("Choisis ton jeu", "Choose a game") +
     "</h1>" +
+    btn(tr("🎲 Surprends-moi", "🎲 Surprise me"), "surprise(filters[2])") +
     btn(tr("Tout afficher", "Show all"), "clearFilters()") +
     "</div><article class=shelf><div class=filters><label>" +
     tr("Rechercher", "Search") +
@@ -464,6 +466,7 @@ async function restore(f) {
 }
 function log() {
   return (
+    Bay.journal() +
     plan() +
     scoreboard() +
     scheduled() +
@@ -620,6 +623,7 @@ function quest() {
     k = data.lang + route,
     i = data.quests[k] || 0;
   let s =
+    Bay.invite() +
     all
       .map((v, j) => btn(v[0], "route=" + j + ";render()", route === j))
       .join("") +

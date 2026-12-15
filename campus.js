@@ -15,6 +15,7 @@ const ages = (g) => g + 6 + "–" + (g + 7) + tr(" ans", " yrs");
 function menu() {
   const entries = [
     ["home", "⚓", "Mon campus", "Campus"],
+    ["bay", "🐋", "Le chant de la baie", "Song of the bay"],
     ["library", "📚", "Tous les cours", "All courses"],
     ["workshops", "🐚", "Les dix escales", "Ten workshops"],
     ["quest", "🗺️", "Aventures", "Quests"],
@@ -95,6 +96,7 @@ function home() {
     "</div>" +
     art("island") +
     "</section>" +
+    Bay.invite() +
     (last >= 0
       ? btn(
           tr("Rejouer · ", "Play again · ") +
@@ -243,6 +245,7 @@ function rememberPage(push = false) {
         ageChoice,
       },
       "",
+      page === "bay" ? "#baie" : "#campus",
     );
   } catch {}
 }
@@ -262,4 +265,5 @@ function focusCourse() {
     link.scrollIntoView({ block: "center" });
   }
 }
+if (location.hash === "#baie") page = "bay";
 rememberPage();

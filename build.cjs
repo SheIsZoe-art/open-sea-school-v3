@@ -2,6 +2,17 @@ const fs = require("node:fs"),
   hash = (b) =>
     require("node:crypto").createHash("sha256").update(b).digest("hex");
 const catalog = {};
+const classroom = fs.readFileSync(
+  "legacy/fr/LA-CLASSE-DU-CAPITAINE-PINCE.html",
+  "utf8",
+);
+const start = classroom.indexOf("const DATA=") + 11;
+const families = Object.fromEntries(
+  JSON.parse(
+    classroom.slice(start, classroom.indexOf("};", start) + 1),
+  ).records.map((m) => [m.id, m.p.type]),
+);
+
 for (const l of ["fr", "en"]) {
   const path = "legacy/" + l + "/OPEN-SEA-SCHOOL.html";
   let html = fs.readFileSync(path, "utf8");
@@ -12,7 +23,7 @@ for (const l of ["fr", "en"]) {
     ({ id, s, g, k, gameSpec, title, lesson, example, activity }) => ({
       id,
       k,
-      type: gameSpec?.type || "",
+      type: families[id] || gameSpec?.type || "",
       s,
       g,
       title,
@@ -49,7 +60,10 @@ if(v3Course){state.grade=v3Course.g;startCourse(v3Course.id)}
   html = html
     .replaceAll("Choisissez-en trois.", "Objectif · ${p.target}")
     .replaceAll("Choose any three.", "Target · ${p.target}");
-  const bridge = fs.readFileSync("board.js", "utf8");
+  const bridge =
+    fs.readFileSync("repair.js", "utf8") +
+    "\n" +
+    fs.readFileSync("board.js", "utf8");
   html = html
     .replace(/<script id="boardBridge">[\s\S]*?<\/script>/, "")
     .replace(

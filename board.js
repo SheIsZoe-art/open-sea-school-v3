@@ -130,12 +130,25 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
     $("#course-board").focus({ preventScroll: true });
   }
   function decorate() {
-    if(fr&&activeCourse.id==="math-0"&&courseMission.counts?.length===1){
-     $(".quest-statement").textContent="Mets "+courseMission.counts[0]+" coquillages dans le seau. Laisse les autres dans le panier."
+    if (
+      fr &&
+      activeCourse.id === "math-0" &&
+      courseMission.counts?.length === 1
+    ) {
+      $(".quest-statement").textContent =
+        "Mets " +
+        courseMission.counts[0] +
+        " coquillages dans le seau. Laisse les autres dans le panier.";
     }
-    const helpText=$("#course-board .game-help")
-    if(helpText&&["distribute","sort","order"].includes(courseMission.type)){
-     helpText.textContent=t("Fais glisser une pièce ou touche-la puis choisis sa destination.","Drag a piece or select it and then choose its destination.")
+    const helpText = $("#course-board .game-help");
+    if (
+      helpText &&
+      ["distribute", "sort", "order"].includes(courseMission.type)
+    ) {
+      helpText.textContent = t(
+        "Fais glisser une pièce ou touche-la puis choisis sa destination.",
+        "Drag a piece or select it and then choose its destination.",
+      );
     }
     const tools = document.createElement("div");
     tools.id = "tools";
@@ -221,7 +234,9 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
       if (!courseWon) {
         usedHelp = true;
         const tip = document.createElement("p");
-        tip.textContent = steps[courseMission.type];
+        tip.textContent =
+          coachMove(courseMission, t, courseChecks >= 2) ||
+          steps[courseMission.type];
         $("#course-feedback").append(tip);
         return;
       }
@@ -235,8 +250,12 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
         () => start(mode, mode === "sprint" && round < 3 ? round + 1 : 1),
       );
       next.id = "replay";
-      if (mode !== "sprint" || round === 3)
+      if (mode !== "sprint" || round === 3) {
+        tool(t("Changer de jeu →", "Try a different game →"), () =>
+          send("vary"),
+        );
         tool(t("Cours suivant →", "Next course →"), () => send("next"));
+      }
       next.focus({ preventScroll: true });
     };
     size();
@@ -248,6 +267,13 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
     goal = null;
     usedHelp = false;
     startCourse(activeCourse.id);
+    if (
+      (mode === "repair" || (mode === "sprint" && round === 2)) &&
+      captainPuzzle(courseMission, t)
+    ) {
+      courseInitial = clone(courseMission);
+      renderCourse();
+    }
     decorate();
     send("round", { mode, round });
   }
@@ -277,7 +303,7 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
   window.addEventListener("message", (e) => {
     if (e.source !== parent) return;
     if (e.data === "help") usedHelp = true;
-    if (["play", "sprint", "free"].includes(e.data)) start(e.data);
+    if (["play", "sprint", "free", "repair"].includes(e.data)) start(e.data);
   });
   decorate();
   send("ready");

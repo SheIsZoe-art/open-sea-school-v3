@@ -62,6 +62,22 @@ const url = require("node:url").pathToFileURL(
         ),
         1,
       );
+
+      await p.evaluate(() =>
+        launch(catalog[data.lang].findIndex((x) => x.type === "sort")),
+      );
+      const sorting = await (await p.waitForSelector("#board")).contentFrame();
+      await sorting.waitForSelector("#undo");
+      await p.locator(".controls button").nth(3).click();
+      await p.waitForFunction(() => playMode === "repair");
+      const wrong = await sorting.evaluate(() =>
+        courseMission.items.filter((x) => x.zone !== x.dest),
+      );
+      assert.equal(wrong.length, 1);
+      await sorting.locator('[data-cpiece="' + wrong[0].id + '"]').click();
+      await sorting.locator('[data-cdest="' + wrong[0].dest + '"]').click();
+      await sorting.click("#course-check");
+      await sorting.waitForSelector("#replay");
       await p.evaluate(() => launch(0));
       const frame = await (await p.waitForSelector("#board")).contentFrame();
       await frame.waitForSelector("#tools");
@@ -72,7 +88,7 @@ const url = require("node:url").pathToFileURL(
  state.grade=m.g;startCourse(m.id)
  const board=document.querySelector('#course-board')
  if(!board?.childElementCount||board.offsetWidth===0||!document.querySelector('#course-check').offsetWidth)throw Error('missing board')
- families.add(courseMission.type)
+ families.add(courseMission.type);if(["order","sort","pairs"].includes(courseMission.type)){if(!captainPuzzle(courseMission,(a,b)=>a)||courseCorrect(courseMission)||!coachMove(courseMission,(a,b)=>a,false))throw Error("repair "+courseMission.type)}
  if(document.documentElement.scrollWidth>innerWidth+3)wide.add(courseMission.type);
  ${solve};
  if(!courseCorrect(courseMission))throw Error('solution')
