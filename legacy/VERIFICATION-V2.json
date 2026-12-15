@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "language": "fr",
+      "courses": 810,
+      "gameChecks": 9720,
+      "gameFamilies": 25,
+      "teacherLinks": 810,
+      "teacherStepsChecked": 4860
+    },
+    {
+      "language": "en",
+      "courses": 810,
+      "gameChecks": 9720,
+      "gameFamilies": 25,
+      "teacherLinks": 810,
+      "teacherStepsChecked": 4860
+    }
+  ],
+  "limits": "Automated document simulation and solution checks; not real-device, classroom or independent curriculum validation.",
+  "referencePages": {
+    "status": "PASS",
+    "pages": [
+      "index.html",
+      "en/index.html",
+      "fr/index.html",
+      "en/CREDITS.html",
+      "fr/CREDITS.html"
+    ],
+    "checks": [
+      "local navigation targets exist",
+      "creator and assistant credited",
+      "bilingual welcome links both credits pages"
+    ]
+  },
+  "englishEditorial": {
+    "status": "PASS",
+    "registers": {
+      "6–8": "Concrete wording, short steps and explanations of terms",
+      "9–11": "Structured reasoning and checks",
+      "12–15": "Justification, assumptions and limits"
+    },
+    "reviewedSamples": "27 course profiles across nine subjects and three age bands; all 80 jokes read",
+    "changes": [
+      "Age-sensitive guidance across 25 interaction families",
+      "Targeted early-years definitions and mission instructions",
+      "23 joke setups or punchlines rewritten; all 80 jokes retained",
+      "Controlled US spelling without altering answer data or French-learning examples"
+    ],
+    "regression": "All 810 English games and 810 classroom entries checked; valid and invalid answers tested; equal-sharing prompts retain their reasoning task",
+    "limits": "This editorial pass and automated regression checks are not independent native-speaker proofreading, learner testing or individual pedagogical certification of every sentence."
+  },
+  "installation": {
+    "status": "PASS",
+    "checks": [
+      "manifest and icon dimensions",
+      "SHA-256 file integrity",
+      "language package progress and readiness",
+      "offline delivery of both schools and teachers",
+      "failed updates retain previous complete package",
+      "unprepared content not marked ready",
+      "V1 scope and learner journals untouched",
+      "file-mode fallback",
+      "iPhone instructions",
+      "user-initiated browser installation prompt"
+    ],
+    "limits": "Service-worker and interface simulations passed. Real installation prompts and airplane-mode behaviour need verification on physical devices.",
+    "offlineRecovery": {
+      "status": "PASS",
+      "changes": [
+        "core package contains both schools and both teachers before optional document preparation",
+        "readiness checks each cached resource",
+        "missing pages offer cached recovery links"
+      ],
+      "tests": [
+        "schools work with network disabled before PREPARE",
+        "partial language cache is not marked ready",
+        "missing core game invalidates basic readiness",
+        "unprepared manual offers installer recovery"
+      ]
+    }
+  },
+  "versioning": {
+    "status": "PASS",
+    "stableBaseline": "d486eeb05a8e5ef1d89ab3bb88bf8ec68adf4fcf",
+    "stableRelease": "v2.0.0",
+    "previewRelease": "v2.1.0-preview.1",
+    "checks": [
+      "Stable interface retained",
+      "Classic frozen across rebuilds",
+      "Preview has 8-bit UI and subject XP journal",
+      "all three bilingual catalogs and teacher links checked",
+      "journal keys isolated by edition and language",
+      "service-worker cache prefixes and scopes isolated"
+    ],
+    "limits": "Version isolation and interactions were simulated; real-device installation and accessibility checks remain necessary."
+  },
+  "manuals": {
+    "status": "PASS",
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "sectionsPerManual": 24,
+    "filesChecked": 12,
+    "catalogueEntriesPerLanguage": 810,
+    "filterQueries": 972,
+    "checks": [
+      "current course controls",
+      "guided classroom",
+      "expanded studio",
+      "footer installation and offline recovery",
+      "edition-specific XP and journal export",
+      "credit retention",
+      "local links and section anchors"
+    ]
+  }
+}

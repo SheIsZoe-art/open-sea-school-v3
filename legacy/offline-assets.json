@@ -1,0 +1,239 @@
+{
+  "version": "5deabae2f0391743",
+  "assets": [
+    {
+      "url": "index.html",
+      "group": "core",
+      "bytes": 14414,
+      "sha256": "ec7c65930c76dc039cf81144b2fafdecdee1e727dcd9fa0a4add9e9989341dbe"
+    },
+    {
+      "url": "INSTALL.html",
+      "group": "core",
+      "bytes": 870,
+      "sha256": "526313a7a68a3233fc56cb842bba0ff7a66c10c1e9cd6e0a8801dca4b92e46f5"
+    },
+    {
+      "url": "install.js",
+      "group": "core",
+      "bytes": 11348,
+      "sha256": "3d8c1ca172644104cee576433a62c49c67498f879a47fc8917a2aab7ecc75d07"
+    },
+    {
+      "url": "install.css",
+      "group": "core",
+      "bytes": 2503,
+      "sha256": "fe679a125ec4646b64e2bb88e2ee660a460b5946a2efedb5485b4665a14d56e4"
+    },
+    {
+      "url": "manifest.webmanifest",
+      "group": "core",
+      "bytes": 611,
+      "sha256": "0d14a93d37a8b9087fd23962843629480d5276d6325afbde4b49150d058e7818"
+    },
+    {
+      "url": "icons/icon-192.png",
+      "group": "core",
+      "bytes": 6017,
+      "sha256": "d4b9e77d726de3fee7d9b28f5d998b8cced8e5ce29ce4c8bd1e4ac8a1e3e7e66"
+    },
+    {
+      "url": "icons/icon-512.png",
+      "group": "core",
+      "bytes": 16913,
+      "sha256": "b40bce27f9523552844968f9730a101b0026ca607994a64a37d2c0fd51cbcfe4"
+    },
+    {
+      "url": "fr/CAPTAINS-COVE-GUIDE.html",
+      "group": "fr",
+      "bytes": 6565,
+      "sha256": "5ba90d940fddc73886e9d23ac9a76678a7e3af88159829cf3e7e26389fb6fb65"
+    },
+    {
+      "url": "fr/CREDITS.html",
+      "group": "core",
+      "bytes": 16165,
+      "sha256": "5c303da9dc6923971493b1dea99b1dc0b9a7a02b0df36cd9111f99ce8bdc6070"
+    },
+    {
+      "url": "fr/CREDITS.md",
+      "group": "fr",
+      "bytes": 1736,
+      "sha256": "69ae5a9f5f8ad9e2855c5e8368659350adaa5a98c81f42a32a9f8c6ba003421f"
+    },
+    {
+      "url": "fr/DIFFICULTY-CHANGES.txt",
+      "group": "fr",
+      "bytes": 289,
+      "sha256": "13744442d602e66bb299cb8f20d0d67c52b3aec0d91a68bad577cea56916b7b4"
+    },
+    {
+      "url": "fr/index.html",
+      "group": "core",
+      "bytes": 16183,
+      "sha256": "a79a08eb2b3b9141d57a56ab35a3cff04c25070161cf3d6a9af8d7aa32d021fb"
+    },
+    {
+      "url": "fr/LA-CLASSE-DU-CAPITAINE-PINCE.html",
+      "group": "core",
+      "bytes": 610323,
+      "sha256": "bd10a075e3ebb9456518d5fef1d684ed053560b766be31910ce2af5736cb4032"
+    },
+    {
+      "url": "fr/LICENSE",
+      "group": "fr",
+      "bytes": 1103,
+      "sha256": "c737ec3dd9a7861601a981b90127c72f08bc9471784f027260086af396ab2dfb"
+    },
+    {
+      "url": "fr/MANUEL-UTILISATION.html",
+      "group": "fr",
+      "bytes": 260163,
+      "sha256": "21a5a84816566eb0bb30727d05ec8e3eb8c20e45ce5d28276f3a9eaf177e2bf5"
+    },
+    {
+      "url": "fr/OPEN-SEA-SCHOOL.html",
+      "group": "core",
+      "bytes": 1771793,
+      "sha256": "2d55cf5029f836eb7e2dedae0b73493f5fcf5070afc7df3357d899c6d80367ed"
+    },
+    {
+      "url": "fr/PRINTABLE-LESSON-CARDS.html",
+      "group": "fr",
+      "bytes": 932912,
+      "sha256": "17371318d4ea37bf76be780a95b304790cf9578599ece5109c52f2d331d9e695"
+    },
+    {
+      "url": "fr/README.txt",
+      "group": "fr",
+      "bytes": 609,
+      "sha256": "79ae3278429f5c60b4bb45841a487d657815d7bcc20890983dea1f820299986b"
+    },
+    {
+      "url": "fr/RIGHTS.md",
+      "group": "fr",
+      "bytes": 1713,
+      "sha256": "37572e9d79f57ffa2944e3ac588856e5074ed6a436157c5f9592b81b358aa20f"
+    },
+    {
+      "url": "fr/SOURCES-AND-COVERAGE.html",
+      "group": "fr",
+      "bytes": 7176,
+      "sha256": "95aea146e544f34a9dbe647efae172cef0cfacf6f372c03cee6d65ab2b69eb1b"
+    },
+    {
+      "url": "fr/STUDY-PLANNER.html",
+      "group": "fr",
+      "bytes": 232474,
+      "sha256": "e1a562f0d4f17932fba4e049ab2d7b0de158c6cbf44a6f3b64fcb4d2433b9c8f"
+    },
+    {
+      "url": "fr/USER-MANUAL.html",
+      "group": "fr",
+      "bytes": 260163,
+      "sha256": "21a5a84816566eb0bb30727d05ec8e3eb8c20e45ce5d28276f3a9eaf177e2bf5"
+    },
+    {
+      "url": "fr/VERIFICATION.txt",
+      "group": "fr",
+      "bytes": 653,
+      "sha256": "cd3491b03ead1c37a559ab3bd23fbfe91344d5620c3de2690d3a75be795929aa"
+    },
+    {
+      "url": "en/CAPTAIN-CLAW-CLASSROOM.html",
+      "group": "core",
+      "bytes": 1360374,
+      "sha256": "7a13abee69e2203ae3759f39790bc184579b08dc9ed021ef56f70009d9507447"
+    },
+    {
+      "url": "en/CAPTAINS-COVE-GUIDE.html",
+      "group": "en",
+      "bytes": 5696,
+      "sha256": "846b6e0ade81395df14223c3208532c486887f98e9aa074e2193c81adb8fc335"
+    },
+    {
+      "url": "en/CREDITS.html",
+      "group": "core",
+      "bytes": 5325,
+      "sha256": "063eb1871d55644551824256b683dad8e8fc60f27ee734dd80ba141672114619"
+    },
+    {
+      "url": "en/CREDITS.md",
+      "group": "en",
+      "bytes": 1736,
+      "sha256": "69ae5a9f5f8ad9e2855c5e8368659350adaa5a98c81f42a32a9f8c6ba003421f"
+    },
+    {
+      "url": "en/DIFFICULTY-CHANGES.txt",
+      "group": "en",
+      "bytes": 3186,
+      "sha256": "c7b0ec68f9f20ce9947218622b986562f718dba1a0406bd5ae9612bad47ae79e"
+    },
+    {
+      "url": "en/index.html",
+      "group": "core",
+      "bytes": 13409,
+      "sha256": "bdbcfd298d497075a967d9e29ceac09c0173a8541573afdf81d95f7b26aed141"
+    },
+    {
+      "url": "en/LICENSE",
+      "group": "en",
+      "bytes": 1103,
+      "sha256": "c737ec3dd9a7861601a981b90127c72f08bc9471784f027260086af396ab2dfb"
+    },
+    {
+      "url": "en/MANUEL-UTILISATION.html",
+      "group": "en",
+      "bytes": 216334,
+      "sha256": "26ca7a89c618d3d409f0ea19be21c0b7b7c5eef58229f7b5320439544df7e55c"
+    },
+    {
+      "url": "en/OPEN-SEA-SCHOOL.html",
+      "group": "core",
+      "bytes": 1340330,
+      "sha256": "ad086e77ab55a252d6c25308dbe6c3ef9ee558e1b269a679e2a1a14379143ee4"
+    },
+    {
+      "url": "en/PRINTABLE-LESSON-CARDS.html",
+      "group": "en",
+      "bytes": 787601,
+      "sha256": "881dc0538b8c24d9fcd87bb3a5ab505f2ebdc7b2e325c59eac1ae3e37cb3ab35"
+    },
+    {
+      "url": "en/README.txt",
+      "group": "en",
+      "bytes": 533,
+      "sha256": "fe6ec5c01333f91da68d2e19516647d5a0439c5a7aa26726233c8e4bdf3940b3"
+    },
+    {
+      "url": "en/RIGHTS.md",
+      "group": "en",
+      "bytes": 1713,
+      "sha256": "37572e9d79f57ffa2944e3ac588856e5074ed6a436157c5f9592b81b358aa20f"
+    },
+    {
+      "url": "en/SOURCES-AND-COVERAGE.html",
+      "group": "en",
+      "bytes": 6196,
+      "sha256": "1fa4c3b5f06cddac6c17f6af24b130b29577286e891f58ad67d957c864349433"
+    },
+    {
+      "url": "en/STUDY-PLANNER.html",
+      "group": "en",
+      "bytes": 177789,
+      "sha256": "0bf04d2d0331450994fa2cdc910f9d9eaa4de40609a2ed1d37f2bb1788aca4c7"
+    },
+    {
+      "url": "en/USER-MANUAL.html",
+      "group": "en",
+      "bytes": 216334,
+      "sha256": "26ca7a89c618d3d409f0ea19be21c0b7b7c5eef58229f7b5320439544df7e55c"
+    },
+    {
+      "url": "en/VERIFICATION.txt",
+      "group": "en",
+      "bytes": 2490,
+      "sha256": "10bec1dc3a926f0787123aadc3ca19870d60ca8a621b4ab8f4d8f3143848ac84"
+    }
+  ]
+}
