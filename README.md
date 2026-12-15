@@ -1,0 +1,31 @@
+# Open Sea School V3 · L’Archipel des savoirs
+
+**Alpha bilingue** · Projet de KETH / BEKW-code. SheIsZoe, assistante de réalisation. Développement assisté par IA. [Crédits](CREDITS.md) · [Droits](RIGHTS.md) · [Licence](LICENSE).
+
+[Télécharger le ZIP](https://github.com/SheIsZoe-art/open-sea-school-v3/archive/refs/heads/main.zip). Extraire le dossier entier et ouvrir **index.html** à la racine. Aucune installation, connexion, publicité, télémétrie ou inscription pour suivre les activités. Les liens externes nécessitent un réseau.
+
+**English** · Download and extract the archive, open the top-level **index.html**, then choose English. Pick one of ten workshops or open Courses to browse 810 V2 activities. The log stays in the current browser. Use Export before changing device or folder. Importing a full V3 backup replaces the current log after confirmation.
+
+## Une première séance
+
+1. Dans **Le banquet des marins**, explore les huit cases. Passe à **Corriger Pince** et explique pourquoi un huitième est plus petit qu’un quart du même gâteau.
+2. Réussis le défi solo puis le changement de contexte sans ouvrir l’aide ni te tromper sur cet essai. Le carnet propose alors une révision après 24 h. Une réussite différée programme un rappel après sept jours. Ces états sont des indicateurs de jeu.
+3. Dans **Cours**, cherche « fractions ». Chaque fiche V2 propose un jeu, une leçon guidée et un rappel écrit autoévalué. Les révisions choisies apparaissent dans le carnet.
+4. Dans **Aventures**, choisis l’île Émeraude. À deux, alternez à chaque décision. Chaque récit comporte trois choix successifs avec indice et nouvelle tentative.
+5. Dans **Classe**, sélectionne les disciplines et la durée. Imprime séparément fiche et corrigé. Dans **Atelier**, crée des cartes, échange leur fichier JSON et compare les réponses.
+6. Dans **Confort**, essaie le mode adulte, les lignes courtes et la vue sans décor. Les réglages V3 ne pilotent pas les pages historiques.
+
+## Données
+
+Un carnet V3 par navigateur et emplacement selon le stockage local disponible. Les activités FR et EN sont suivies séparément. Le surnom est facultatif. Sur un appareil partagé, les notes et les réponses sont visibles. Ne pas saisir de données sensibles. Les exports sont des fichiers en clair. Les cartes exportées seules contiennent leurs questions et réponses. Le navigateur peut effacer ou isoler les données locales.
+
+L’import V2 récupère les identifiants des missions gagnées ou notées 100 dans le catalogue actif. Ces repères historiques sont communs aux deux langues. Ils ne donnent aucune maîtrise V3. Les pages historiques disposent de leurs propres journaux. Les ZIP à l’intérieur de legacy sont les archives V2 d’origine.
+
+## Développement
+
+- Node 20+ · `node build.cjs` produit le catalogue et synchronise les manifestes des copies historiques. Point de départ [V2 5211982](https://github.com/SheIsZoe-art/open-sea-school-v2/tree/521198286bf13facf899b7cb75e6ca4be8780106).
+- `npm install` puis `npm test` pour les tests avec Chrome installé. Aucun paquet requis pour jouer.
+- `courses.js` contient les dix fiches bilingues. Dans chaque ligne figurent discipline, personnage, titre, question, trois explications, exemple, erreur, correction, création, début et fin de consigne, transfert. Les interactions et règles sont dans `labs.js`. Les aventures sont dans `app.js` et `voyages.js`. Le rappel libre utilise `recall.js`.
+- Les changements V3 apportés aux copies V2 concernent les liens directs, l’isolation des données, l’ordre de démarrage et quelques traductions. Modifier les sources héritées avec prudence et régénérer le catalogue.
+
+[État de la feuille de route et protocole de validation](ROADMAP.md). Prototype pédagogique à relire. Aucune accréditation, certification d’accessibilité ou efficacité pédagogique démontrée.

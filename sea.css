@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #113648;
+  background: #f6f5ee;
+  font: 1.08rem/1.6 system-ui;
+  overflow-wrap: anywhere;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #d5e0dc;
+}
+nav,
+main,
+footer {
+  max-width: 1160px;
+  margin: auto;
+  padding: 1rem 4%;
+}
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+}
+nav button:first-child,
+.row h2 {
+  margin-right: auto;
+}
+nav button:first-child {
+  font-size: 1.17em;
+  font-weight: 900;
+}
+button,
+input,
+textarea,
+select,
+summary {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #9db6bb;
+  background: white;
+  border-radius: 14px;
+  margin: 0.2rem;
+  min-height: 46px;
+}
+button,
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+nav button {
+  border: 0;
+  font-size: 0.94em;
+  margin: 0;
+}
+button:hover,
+summary:hover {
+  background: #e2f5ef;
+}
+button[aria-pressed="true"],
+.primary {
+  background: #074f55;
+  color: white;
+}
+button:disabled {
+  opacity: 0.55;
+}
+a {
+  color: #075772;
+}
+main:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 4px solid #c14115;
+  outline-offset: 3px;
+}
+h1,
+h2,
+.island b {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  margin: 0.55em 0;
+}
+h2 {
+  font-size: 1.7em;
+}
+small {
+  font-size: 0.84em;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+}
+.hero,
+article,
+.island {
+  border-radius: 24px;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  margin: 1rem 0;
+}
+.hero {
+  background: #073e4d url(chart.svg) no-repeat right center;
+  background-size: auto 100%;
+  color: white;
+  padding-right: 44%;
+}
+.hero button {
+  background: #ffd47d;
+  color: #10384a;
+  border: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+}
+.island {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  gap: 12px;
+  text-align: left;
+  background: #d8eee9;
+  border: 1px solid transparent;
+  padding: 1.45rem;
+}
+.island:nth-child(3n + 2) {
+  background: #fee5c3;
+}
+.island:nth-child(3n) {
+  background: #e3e7fb;
+}
+.island:hover {
+  border-color: currentColor;
+}
+.island b {
+  font-size: 1.55em;
+}
+.island span {
+  font-size: 0.9em;
+  font-weight: 500;
+}
+article,
+details {
+  background: white;
+}
+details {
+  padding: 0.75rem;
+  border-radius: 16px;
+  margin: 0.45rem 0;
+}
+summary {
+  border: 0;
+  margin: 0;
+  padding: 0.6rem;
+}
+blockquote {
+  padding: 1rem;
+  border-left: 5px solid #de974b;
+  background: #ffefd7;
+  margin: 1rem 0;
+}
+textarea,
+label,
+output {
+  display: block;
+  width: 100%;
+  margin: 0.6rem 0;
+}
+textarea {
+  min-height: 9rem;
+}
+input[type="range"] {
+  width: 65%;
+  vertical-align: middle;
+  accent-color: #00746b;
+}
+.strip,
+.mirror,
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin: 1rem 0;
+}
+.strip i {
+  background: #ade4e3;
+  text-align: center;
+  border: 1px solid white;
+}
+.tiles {
+  grid-template-columns: repeat(4, 1fr);
+}
+.mirror button {
+  padding: 0.25rem;
+  margin: 0;
+}
+.mirror button:nth-child(5) {
+  border-right: 4px solid;
+}
+.large {
+  font-size: 1.4rem;
+}
+.space {
+  letter-spacing: 0.08em;
+  line-height: 2;
+}
+.narrow main {
+  max-width: 60ch;
+}
+.compact .grid {
+  display: flex;
+  flex-direction: column;
+}
+.compact .island {
+  padding: 0.8rem;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.quiet .hero,
+.contrast .hero {
+  background-image: none;
+  padding-right: 2rem;
+}
+.contrast,
+.contrast * {
+  background-color: white;
+  color: black;
+  border-color: black;
+}
+.contrast button[aria-pressed="true"] {
+  background: black;
+  color: white;
+}
+.answer {
+  display: none;
+}
+.answers .answer {
+  display: block;
+}
+footer {
+  text-align: center;
+  font-size: 0.88em;
+}
+@media (max-width: 850px) {
+  .hero {
+    background-position: right bottom;
+    background-size: auto 150px;
+    padding: 1.6rem 1.6rem 150px;
+  }
+  nav button {
+    font-size: 0.87em;
+    padding: 0.5rem;
+  }
+  .quiet .hero,
+  .contrast .hero {
+    padding: 1rem;
+  }
+}
+@media print {
+  header,
+  button,
+  .noprint,
+  footer {
+    display: none;
+  }
+  article {
+    break-inside: avoid;
+    border: 1px solid;
+    padding: 1rem;
+  }
+  body {
+    color: black;
+    background: white;
+  }
+}
+.adult .hero {
+  background-image: none;
+  padding: 2rem;
+}
+.adult .island {
+  background: white;
+  border: 1px solid;
+}
+.adult .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+}

@@ -1,5 +1,5 @@
 {
-  "version": "5deabae2f0391743",
+  "version": "229c463fade00479",
   "assets": [
     {
       "url": "index.html",
@@ -76,8 +76,8 @@
     {
       "url": "fr/LA-CLASSE-DU-CAPITAINE-PINCE.html",
       "group": "core",
-      "bytes": 610323,
-      "sha256": "bd10a075e3ebb9456518d5fef1d684ed053560b766be31910ce2af5736cb4032"
+      "bytes": 610354,
+      "sha256": "2331288564150f88d94c7add4551c9490f5f75f839e39b76b9bff992099f5685"
     },
     {
       "url": "fr/LICENSE",
@@ -94,8 +94,8 @@
     {
       "url": "fr/OPEN-SEA-SCHOOL.html",
       "group": "core",
-      "bytes": 1771793,
-      "sha256": "2d55cf5029f836eb7e2dedae0b73493f5fcf5070afc7df3357d899c6d80367ed"
+      "bytes": 1771946,
+      "sha256": "d49028038595d2563ce1a99b20560b6e4d7994db8dfaf34e7ec49e76ee64e856"
     },
     {
       "url": "fr/PRINTABLE-LESSON-CARDS.html",
@@ -142,8 +142,8 @@
     {
       "url": "en/CAPTAIN-CLAW-CLASSROOM.html",
       "group": "core",
-      "bytes": 1360374,
-      "sha256": "7a13abee69e2203ae3759f39790bc184579b08dc9ed021ef56f70009d9507447"
+      "bytes": 1360379,
+      "sha256": "ff74b8de946d0526b276dcd2bb85ded9aafe8cf5e74747d090bc9a9eadd7a41d"
     },
     {
       "url": "en/CAPTAINS-COVE-GUIDE.html",
@@ -190,8 +190,8 @@
     {
       "url": "en/OPEN-SEA-SCHOOL.html",
       "group": "core",
-      "bytes": 1340330,
-      "sha256": "ad086e77ab55a252d6c25308dbe6c3ef9ee558e1b269a679e2a1a14379143ee4"
+      "bytes": 1340477,
+      "sha256": "6af433fe805f212fbf77b592455b535331fcaf33b702624a98dbfc60d2310ccf"
     },
     {
       "url": "en/PRINTABLE-LESSON-CARDS.html",
