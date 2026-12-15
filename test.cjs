@@ -78,7 +78,7 @@ const url = require("node:url").pathToFileURL(
       $("q").value = "fractions";
       search();
       if (!$("results").querySelector("button")) throw Error("recall");
-      $("results").querySelector("button").click();
+      $("results").querySelector("button:not(.playLink)").click();
       $("free").value = "4/8 = 1/2";
       $("app").querySelector("details button").click();
       if (!scheduled()) throw Error("review");

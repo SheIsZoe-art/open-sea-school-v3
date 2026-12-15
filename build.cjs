@@ -37,8 +37,35 @@ if(v3Course){state.grade=v3Course.g;startCourse(v3Course.id)}
     /render\(\);\s*function campusWelcomeHero/,
     "function campusWelcomeHero",
   );
+  if (l === "fr")
+    html = html
+      .replace(
+        /Top (\d+) des (\d+) tranches de pizza égales\./g,
+        "Garnis $1 des $2 parts égales de la pizza.",
+      )
+      .replaceAll("Top ${", "Garnis ${");
+  html = html
+    .replaceAll("Choisissez-en trois.", "Objectif · ${p.target}")
+    .replaceAll("Choose any three.", "Target · ${p.target}");
+  const bridge = fs.readFileSync("board.js", "utf8");
+  html = html
+    .replace(/<script id="boardBridge">[\s\S]*?<\/script>/, "")
+    .replace(
+      "</body>",
+      () => '<script id="boardBridge">' + bridge + "</script></body>",
+    );
   fs.writeFileSync(path, html);
 }
+const enTeacher = "legacy/en/CAPTAIN-CLAW-CLASSROOM.html";
+fs.writeFileSync(
+  enTeacher,
+  fs
+    .readFileSync(enTeacher, "utf8")
+    .replace(
+      /render\(\);\s*function campusWelcomeHero/,
+      "function campusWelcomeHero",
+    ),
+);
 const fr = "legacy/fr/LA-CLASSE-DU-CAPITAINE-PINCE.html";
 fs.writeFileSync(
   fr,

@@ -60,7 +60,7 @@ function go(p) {
   page = p;
   render();
 }
-function lesson(i, s = 0) {
+function lesson(i, s = 1) {
   id = i;
   step = s;
   record().level ||= 1;
@@ -89,11 +89,12 @@ function render() {
       .join("") +
     btn(
       tr("English", "Français"),
-      "data.lang=tr('en','fr');resetLab();render()",
+      "filters=['','',''];data.lang=tr('en','fr');resetLab();render()",
     );
   $("app").innerHTML = {
     home,
     lesson: teach,
+    game,
     library,
     quest,
     studio,
@@ -101,7 +102,10 @@ function render() {
     log,
     comfort,
   }[page]();
-  if (page === "library") search();
+  if (page === "library") {
+    ["q", "sub", "age"].forEach((k, i) => ($(k).value = filters[i]));
+    search();
+  }
   $("app").focus();
   window.scrollTo(0, 0);
 }
@@ -116,10 +120,8 @@ function home() {
       "Choose a port or set sail with your crew.",
     ) +
     "</p>" +
-    btn(
-      tr("Explorer l’île Émeraude →", "Explore Emerald Island →"),
-      "go('quest')",
-    ) +
+    btn(tr("Jouer · 810 cours →", "Play · 810 courses →"), "go('library')") +
+    btn(tr("Île Émeraude", "Emerald Island"), "go('quest')") +
     (due >= 0
       ? btn(
           tr("Réviser · ", "Review · ") + list()[due][0],
@@ -149,7 +151,7 @@ function home() {
       )
       .join("") +
     "</div><p>" +
-    btn(tr("Les 810 cours de la V2 →", "810 V2 courses →"), "go('library')") +
+    btn(tr("Tous les jeux →", "All games →"), "go('library')") +
     "</p>"
   );
 }
@@ -236,7 +238,27 @@ function teach() {
       '</button><button id=again onclick="lesson(id,step)">' +
       tr("Autre essai", "Try again") +
       "</button>" +
-      help();
+      help() +
+      btn(
+        tr(
+          "Comprendre sans quitter le jeu",
+          "Explain without leaving the game",
+        ),
+        "assisted=true;$('labHelp').showModal()",
+      ) +
+      '<dialog id="labHelp"><button onclick="this.parentElement.close()">' +
+      tr("Retour au jeu", "Back to game") +
+      "</button><h2>" +
+      c[2] +
+      "</h2><p>" +
+      c[4] +
+      "</p><p>" +
+      c[5] +
+      "</p><blockquote>" +
+      c[7] +
+      "</blockquote><p>" +
+      c[6] +
+      "</p></dialog>";
   return (
     "<small>" +
     c[0] +
@@ -279,8 +301,8 @@ function dueText(r) {
 function library() {
   return (
     "<h1>" +
-    tr("Bibliothèque", "Library") +
-    ' · V2</h1><a href="legacy/' +
+    tr("Choisis ton jeu", "Choose a game") +
+    '</h1><a href="legacy/' +
     data.lang +
     '/index.html">' +
     tr("École, manuels et ateliers V2", "V2 school, guides and workshops") +
@@ -305,6 +327,7 @@ function library() {
   );
 }
 function search() {
+  filters = ["q", "sub", "age"].map((k) => $(k).value);
   const norm = (s) =>
     s
       .toLowerCase()
@@ -314,43 +337,12 @@ function search() {
     (m) =>
       (!$("sub").value || m.s === $("sub").value) &&
       (!$("age").value || m.g === $("age").value) &&
-      norm(m.title + " " + m.lesson).includes(norm($("q").value)),
+      norm(m.title + " " + m.lesson).includes(
+        norm($("q").value.trim()).replace(/([a-z]{4,})s$/, "$1"),
+      ),
   );
   $("count").textContent = rows.length + " / 810";
-  $("results").innerHTML = rows
-    .map(
-      (m) =>
-        "<details><summary>" +
-        (data.legacy.includes(m.id) ? "✓ " : "") +
-        esc(m.title) +
-        "</summary><p>" +
-        esc(m.lesson) +
-        "</p><blockquote>" +
-        esc(m.example) +
-        "</blockquote><p>" +
-        esc(m.activity) +
-        "</p>" +
-        btn(
-          tr("Rappel libre", "Recall practice"),
-          "recall(" + catalog[data.lang].indexOf(m) + ")",
-        ) +
-        ' <a href="legacy/' +
-        data.lang +
-        "/OPEN-SEA-SCHOOL.html?course=" +
-        encodeURIComponent(m.id) +
-        '">' +
-        tr("Jouer", "Play") +
-        '</a> · <a href="legacy/' +
-        data.lang +
-        "/" +
-        tr("LA-CLASSE-DU-CAPITAINE-PINCE", "CAPTAIN-CLAW-CLASSROOM") +
-        ".html#" +
-        encodeURIComponent(m.id) +
-        '">' +
-        tr("Professeur", "Tutor") +
-        "</a></details>",
-    )
-    .join("");
+  $("results").innerHTML = rows.map(gameRow).join("");
 }
 function comfort() {
   return (
@@ -528,6 +520,7 @@ async function restore(f) {
 function log() {
   return (
     plan() +
+    scoreboard() +
     scheduled() +
     "<h1>" +
     tr("Carnet de bord", "Logbook") +

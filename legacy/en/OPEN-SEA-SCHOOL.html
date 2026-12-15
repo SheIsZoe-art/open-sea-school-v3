@@ -229,7 +229,7 @@ if(id==='math-7-2'){label='Right triangle with legs three and four metres';body=
 if(id==='math-4-3'){label='A cargo box three units long, two wide and two high';body='<path d="M185 95l170-30 80 55-170 35z" fill="#e9ce8c" stroke="#8c8055" stroke-width="3"/><path d="M185 95v85l80 50v-75z" fill="#cfa876" stroke="#8c8055" stroke-width="3"/><path d="M265 155l170-35v85l-170 25z" fill="#ddbb80" stroke="#8c8055" stroke-width="3"/><text x="325" y="248" font-size="16">3 × 2 × 2 unit cubes</text>';}
 if(id==='math-5'){label='Recipe pot and bowls for six people';body=`<ellipse cx="170" cy="135" rx="80" ry="25" fill="#a5bba2"/><path d="M90 135q80 145 160 0" fill="#729985" stroke="#466f5b" stroke-width="3"/><text x="170" y="100" text-anchor="middle" font-size="18">${p.values[0]} g rice</text>${[0,1,2,3,4,5].map(i=>`<path d="M${310+i%3*70} ${100+Math.floor(i/3)*70}q28 45 56 0" fill="#e3b765" stroke="#8f7a4e" stroke-width="2"/>`).join('')}<text x="408" y="230" text-anchor="middle" font-size="16">Six equal servings · ${p.values[1]} mL water</text>`;}
 if(!body)return '';return `<svg class="game-svg live-model" viewBox="0 0 600 260" role="img" aria-label="${esc(label)}">${body}</svg>`;}
-function pizzaBoard(p){let cx=150,cy=150,r=125,slices=p.cells.map((on,i)=>{let a=i*Math.PI/4-Math.PI/2,b=a+Math.PI/4,x1=cx+Math.cos(a)*r,y1=cy+Math.sin(a)*r,x2=cx+Math.cos(b)*r,y2=cy+Math.sin(b)*r;return `<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="${on?'#e8ad4b':'#f5dc9c'}" stroke="#ac773f" stroke-width="3" role="button" tabindex="0" data-ctile="${i}" aria-label="Pizza slice ${i+1}, ${on?'topped':'plain'}" aria-pressed="${on}"/>${on?`<circle cx="${cx+Math.cos(a+Math.PI/8)*80}" cy="${cy+Math.sin(a+Math.PI/8)*80}" r="9" fill="#c85e3f" pointer-events="none"/>`:''}`;}).join('');return `<svg viewBox="0 0 300 300" style="display:block;max-width:360px;width:100%;margin:auto" aria-label="Pizza cut into eight equal slices"><circle cx="150" cy="150" r="137" fill="#d0a66d"/>${slices}</svg><p class="board-caption">${p.cells.filter(Boolean).length} / 8 slices topped. Choose any three.</p>`;}
+function pizzaBoard(p){let cx=150,cy=150,r=125,slices=p.cells.map((on,i)=>{let a=i*Math.PI/4-Math.PI/2,b=a+Math.PI/4,x1=cx+Math.cos(a)*r,y1=cy+Math.sin(a)*r,x2=cx+Math.cos(b)*r,y2=cy+Math.sin(b)*r;return `<path d="M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z" fill="${on?'#e8ad4b':'#f5dc9c'}" stroke="#ac773f" stroke-width="3" role="button" tabindex="0" data-ctile="${i}" aria-label="Pizza slice ${i+1}, ${on?'topped':'plain'}" aria-pressed="${on}"/>${on?`<circle cx="${cx+Math.cos(a+Math.PI/8)*80}" cy="${cy+Math.sin(a+Math.PI/8)*80}" r="9" fill="#c85e3f" pointer-events="none"/>`:''}`;}).join('');return `<svg viewBox="0 0 300 300" style="display:block;max-width:360px;width:100%;margin:auto" aria-label="Pizza cut into eight equal slices"><circle cx="150" cy="150" r="137" fill="#d0a66d"/>${slices}</svg><p class="board-caption">${p.cells.filter(Boolean).length} / 8 slices topped. Target · ${p.target}</p>`;}
 const boardBeforeModels=courseBoard;courseBoard=function(p){return `<div id="live-course-model">${courseModelSVG(p)}</div>`+(p.courseId==='math-3'?pizzaBoard(p):boardBeforeModels(p));};
 const bindBeforeModels=bindCourseBoard;bindCourseBoard=function(){bindBeforeModels();document.querySelectorAll('[data-ctile]').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick();}});document.querySelectorAll('[data-cslider]').forEach(input=>{let old=input.oninput;input.oninput=e=>{old(e);$('#live-course-model').innerHTML=courseModelSVG(courseMission);};});};
 journal=function(){let wins=MODULES.filter(m=>completedCourse(m.id)),notes=MODULES.filter(m=>state.notes[m.id]?.trim());return `<div class="page-top"><span class="eyebrow">Your journey, not a leaderboard</span><h1>Your explorer’s journal.</h1><p class="lede">Course medals, discoveries and arcade practice stay on this device. Export a copy to keep your progress or move it to another device.</p></div><div class="stat-grid"><div class="stat"><strong>${wins.length}</strong><span>course medals / 162</span></div><div class="stat"><strong>${notes.length}</strong><span>saved discoveries</span></div><div class="stat"><strong>${GAMES.filter(g=>state.games?.[g.id]).length}</strong><span>arcade medals / 16</span></div></div><div class="tool-row"><button class="btn" id="export">Export my journal ↓</button><label class="btn secondary" style="cursor:pointer">Import a journal <input id="import" type="file" accept=".json,application/json" style="max-width:190px"></label><button class="btn secondary" id="print">Print my journal</button></div><p class="notice">Local-file storage can be cleared by the browser. Export regularly. An import replaces the current journal after confirmation. Earlier English-edition journals remain readable. Your exports include drafts: share them only when you want to.</p><div class="table-wrap"><table><thead><tr><th>Course</th><th>Level</th><th>Progress</th><th>Discovery</th></tr></thead><tbody>${MODULES.filter(m=>completedCourse(m.id)||state.notes[m.id]||m.id in state.scores).map(m=>`<tr><td><button class="text-btn" data-course="${m.id}">${esc(m.title)}</button></td><td>${m.grade}</td><td>${completedCourse(m.id)?'🏅 Mission complete':state.scores[m.id]!==undefined?'Earlier result preserved':'Ready to play'}</td><td>${state.notes[m.id]?'Draft saved':'—'}</td></tr>`).join('')||'<tr><td colspan="4">Your first journey begins whenever you like. You are not behind.</td></tr>'}</tbody></table></div><section class="panel" style="margin-top:25px"><h2>Arcade practice</h2>${GAMES.filter(g=>state.games?.[g.id]).map(g=>`<button class="btn small secondary" style="margin:4px" data-game="${g.id}">🏅 ${g.title}</button>`).join('')||'<p>Your arcade medals will appear here.</p>'}</section><details style="margin-top:25px"><summary>Erase the journal on this device</summary><p>Export a copy first if you want to keep your discoveries and medals.</p><button class="btn secondary" id="reset">Erase this journal…</button></details>`;};
@@ -352,7 +352,7 @@ if(g===8&&k===2){p.pairs=oceanShuffle(Array.from({length:6},(_,i)=>{let a=i+2,b=
 return p;}
 const generatorBeforeVariants=generateOceanMission;generateOceanMission=function(course,seed){schoolRand=seeded(seed);let copy=JSON.parse(JSON.stringify(course));copy.gameSpec=varyOriginalMath(course,copy.gameSpec);return generatorBeforeVariants(copy,seed);};
 const modelBeforeVariants=courseModelSVG;courseModelSVG=function(p){if(p.geometry||p.dimensions){return `<svg class="game-svg" viewBox="0 0 600 170" role="img" aria-label="Current mission dimensions ${esc((p.geometry||p.dimensions).join(' by '))}"><path d="M140 45h320v90H140z" fill="#e5ca91" stroke="#8a774e" stroke-width="9"/><text x="300" y="93" text-anchor="middle" font-size="23">${esc((p.geometry||p.dimensions).join(' × '))}</text><text x="300" y="154" text-anchor="middle" font-size="13">Use the mission to interpret these dimensions</text></svg>`;}if(p.equation){let [a,b,c]=p.equation,x=p.values[0],left=a*x+b,angle=Math.max(-14,Math.min(14,(c-left)*.8));return `<svg class="game-svg" viewBox="0 0 600 220" role="img" aria-label="Left quantity ${left}, right quantity ${c}"><path d="M300 80v100m-45 0h90" stroke="#557351" stroke-width="8"/><g transform="rotate(${angle} 300 80)"><path d="M110 80h380" stroke="#557351" stroke-width="7"/><path d="M110 80l-40 65h80zm380 0l-40 65h80z" fill="#d8b76d" stroke="#557351" stroke-width="3"/></g><text x="110" y="205" text-anchor="middle" font-size="21">${a} × ${x} + ${b} = ${left}</text><text x="490" y="205" text-anchor="middle" font-size="21">${c}</text></svg>`;}if(p.function){let [a,b]=p.function;return `<svg class="game-svg" viewBox="0 0 600 180" aria-label="Your function values at zero and three"><path d="M70 140h470M160 20v135" stroke="#7d9871"/><text x="300" y="55" text-anchor="middle" font-size="24">Your f(0) = ${p.values[1]}</text><text x="300" y="95" text-anchor="middle" font-size="24">Your f(3) = ${3*p.values[0]+p.values[1]}</text><text x="300" y="163" text-anchor="middle" font-size="14">Target values: ${b} and ${3*a+b}</text></svg>`;}return modelBeforeVariants(p);};
-const pizzaBeforeVariants=pizzaBoard;pizzaBoard=function(p){return pizzaBeforeVariants(p).replace('Choose any three.',`Choose any ${p.target}.`);};
+const pizzaBeforeVariants=pizzaBoard;pizzaBoard=function(p){return pizzaBeforeVariants(p).replace('Target · ${p.target}',`Choose any ${p.target}.`);};
 
 const SCHOOL_TOTAL=MODULES.length,COURSES_PER_PATH=6;
 const cycleLabel=g=>g<3?'Cycle 2 · CP–CE2':g<6?'Cycle 3 · CM1–6e':'Cycle 4 · 5e–3e';
@@ -863,4 +863,274 @@ const stagedJokesBind=bindCommon;bindCommon=function(){stagedJokesBind();const b
 render();
 const v3Course=MODULES.find(m=>m.id===new URLSearchParams(location.search).get('course'));
 if(v3Course){state.grade=v3Course.g;startCourse(v3Course.id)}
+</script><script id="boardBridge">// Runs in the board's own document. No local file access across frames is needed.
+if (
+  parent !== window &&
+  new URLSearchParams(location.search).has("board") &&
+  activeCourse
+) {
+  const fr = document.documentElement.lang.startsWith("fr");
+  const t = (a, b) => (fr ? a : b);
+  const send = (kind, extra = {}) =>
+    parent.postMessage({ kind, course: activeCourse.id, ...extra }, "*");
+  const steps = Object.fromEntries(
+    `distribute|Sélectionne un objet puis sa destination. Compte ce qui reste avant le prochain déplacement.|Select an object, then its destination. Count what remains before moving again.
+sort|Choisis une pièce et la catégorie qui lui correspond. Vérifie que le même critère fonctionne pour les autres.|Choose a piece and its category. Check whether the same rule works for the others.
+order|Trouve ce qui doit venir en premier. Déplace ensuite une étape à la fois.|Find what must happen first. Move one step at a time.
+pairs|Choisis un élément dans chaque colonne. Commence par une paire dont tu es sûr.|Choose an item in each column. Start with a pair you know.
+sliders|Déplace un seul curseur et observe le résultat. Utilise les flèches pour affiner.|Change one slider and watch the result. Use arrow keys for fine adjustments.
+bars|Lis les étiquettes puis ajuste chaque hauteur. Contrôle les unités.|Read each label and adjust the heights. Check the units.
+tiles|Active une case ou une part à la fois. Compte les éléments sélectionnés.|Toggle one tile or slice at a time. Count the selected pieces.
+annotate|Relis la consigne puis sélectionne dans le texte les mots qui la justifient.|Read the task and select the words that support your choice.
+wordforge|Lis l’indice puis assemble les lettres. Relis le début du mot avant de continuer.|Read the clue and build the word. Check its beginning before continuing.
+select|Cherche un indice précis pour chaque choix. Plusieurs réponses peuvent convenir.|Find evidence for each choice. Several answers may fit.
+route|Repère la destination puis avance d’une case. Vérifie les obstacles à chaque détour.|Find the destination and move one square. Watch for obstacles at each turn.
+allocate|Commence par les quantités minimales. Vérifie la réserve avant de répartir le reste.|Start with minimum amounts. Check the reserve before allocating the rest.
+mix|Change une composante à la fois et compare les valeurs au modèle.|Change one channel at a time and compare the values to the model.
+pixel|Choisis une couleur et peins une ligne à la fois.|Choose a colour and paint one row at a time.
+mirror|Mesure l’écart au miroir puis reporte la même distance de l’autre côté.|Count from the mirror and use the same distance on the other side.
+rotation|Suis d’abord une case de coin pendant la rotation, puis ses voisines.|Track a corner through the turn first, then its neighbours.
+layer|Repère les éléments qui se recouvrent. Vérifie qui se trouve devant.|Find overlapping objects. Check which one is in front.
+pattern|Repère le plus petit groupe qui se répète, puis poursuis le motif.|Find the smallest repeating group and continue the pattern.
+poster|Vérifie chaque choix en fonction du message à transmettre.|Check each choice against the message you want to convey.
+rhythm|Compte les temps à voix haute. Garde une pulsation régulière pendant les silences.|Count aloud. Keep the pulse steady during rests.
+melody|Compare les notes deux par deux. La suivante monte-t-elle ou descend-elle ?|Compare two notes at a time. Does the next one rise or fall?
+program|Prévois où mène la première commande. Exécute et compare avec ta prévision.|Predict where the first command leads. Run it and compare with your prediction.
+binary|Observe la valeur de chaque lampe puis additionne les valeurs allumées.|Check each lamp’s value and add those that are on.
+logic|Change une seule entrée. Observe si la sortie change aussi.|Change one input. See whether the output changes too.
+debug|Suis les instructions dans l’ordre et repère la première étape où le trajet dévie.|Trace the instructions and find where the route first goes wrong.`
+      .split("\n")
+      .map((line) => {
+        const [key, a, b] = line.split("|");
+        return [key, t(a, b)];
+      }),
+  );
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  let past = [],
+    mode = "play",
+    goal = null,
+    round = 1,
+    usedHelp = false;
+  const style = document.createElement("style");
+  style.textContent = `
+ body,html,.shell,#main,.game-layout,.course-body{margin:0!important;padding:0!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;display:block!important;background:white!important;box-shadow:none!important;border:none!important}
+ .layout>header,body>:not(.shell):not(.drag-ghost),.shell>:not(#main):not(:has(#main)),#main>:not(.game-layout),.game-layout>:not(.course-body),.course-body>:not(.quest-statement):not(#course-board):not(#course-feedback):not(.course-actions):not(#tools),#course-next,.course-actions>:not(#course-check):not(#course-reset):not(#course-hint){display:none!important}
+ .course-actions,#tools{display:flex!important;position:static!important;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px!important;flex-direction:row!important}
+ #course-reset,#course-hint{display:inline-flex!important}
+ .quest-statement{font:bold 1.17rem/1.45 system-ui!important;margin:0 auto 12px!important;text-align:center;padding:6px!important}
+ #course-board{margin:auto;max-width:100%;overflow-x:auto}
+ #tools button{font:600 1rem system-ui;border:1px solid #588680;color:#134e49;background:#effaf8;border-radius:12px;padding:10px;min-height:44px}
+ #tools button:disabled{opacity:.55}
+ .course-actions .btn{flex:auto!important;width:auto!important;max-width:100%;white-space:normal!important}
+ .big{font-size:125%}.spaced body{letter-spacing:.08em}.strong body{filter:contrast(1.35)}
+ :focus-visible{outline:4px solid #aa3900!important;outline-offset:2px}
+ `;
+  document.head.append(style);
+  const params = new URLSearchParams(location.search);
+  for (const flag of ["big", "strong", "spaced"])
+    if (params.has(flag)) document.documentElement.classList.add(flag);
+  function size() {
+    send("size", {
+      height:
+        Math.ceil(
+          document.querySelector(".course-body").getBoundingClientRect().bottom,
+        ) + 12,
+    });
+  }
+  new ResizeObserver(size).observe(document.body);
+  function signature(p) {
+    if (p.type === "order")
+      return JSON.stringify(p.items.filter((i) => i.zone).map((i) => i.label));
+    if (["sort", "distribute"].includes(p.type))
+      return JSON.stringify(
+        p.zones.map((_, z) =>
+          p.items
+            .filter((i) => i.zone === z)
+            .map((i) => i.label)
+            .sort(),
+        ),
+      );
+    return JSON.stringify([
+      p.values,
+      p.chosen,
+      p.entry,
+      p.moves,
+      p.grid,
+      p.selected,
+      p.beats,
+      p.played,
+      p.commands,
+      p.on,
+      p.cells,
+      Object.entries(p.links || {}).sort(),
+    ]);
+  }
+  function message(text) {
+    const f = $("#course-feedback");
+    f.hidden = false;
+    f.className = "course-feedback";
+    f.textContent = text;
+  }
+  function tool(text, action) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = action;
+    $("#tools").append(b);
+    return b;
+  }
+  function redraw(p) {
+    courseMission = clone(p);
+    courseWon = false;
+    courseSelected = courseLeft = null;
+    renderCourse();
+    decorate();
+    $("#course-board").tabIndex = -1;
+    $("#course-board").focus({ preventScroll: true });
+  }
+  function decorate() {
+    const tools = document.createElement("div");
+    tools.id = "tools";
+    $(".course-actions").after(tools);
+    const check = $("#course-check"),
+      hint = $("#course-hint"),
+      validate = check.onclick;
+    const free = mode === "free" || mode === "copy";
+    if (free) {
+      $(".quest-statement").textContent =
+        mode === "copy"
+          ? t(
+              "Reconstitue le modèle de ton partenaire de mémoire.",
+              "Rebuild your partner’s model from memory.",
+            )
+          : t(
+              "Modifie le plateau, montre-le à un partenaire et lance ton défi.",
+              "Change the board, show it to a partner and start your challenge.",
+            );
+      hint.style.setProperty("display", "none", "important");
+      check.textContent =
+        mode === "copy"
+          ? t("Comparer au modèle", "Compare with model")
+          : t("Masquer mon modèle", "Hide my model");
+    }
+    $("#course-reset").onclick = () => {
+      past = [];
+      redraw(courseInitial);
+    };
+    const guide = tool(t("Comment jouer ?", "How to play"), () =>
+      message(steps[courseMission.type]),
+    );
+    const undo = tool(t("↶ Annuler une action", "↶ Undo move"), () => {
+      while (past.length) {
+        const p = past.pop();
+        if (signature(p) !== signature(courseMission)) {
+          redraw(p);
+          break;
+        }
+      }
+    });
+    undo.id = "undo";
+    undo.disabled = !past.length;
+    hint.addEventListener("click", () => (usedHelp = true));
+    check.onclick = () => {
+      if (mode === "free") {
+        if (signature(courseMission) === signature(courseInitial))
+          return message(
+            t("Change au moins un élément.", "Change at least one thing."),
+          );
+        goal = clone(courseMission);
+        mode = "copy";
+        past = [];
+        redraw(courseInitial);
+        return;
+      }
+      if (mode === "copy") {
+        const win = signature(goal) === signature(courseMission);
+        message(
+          win
+            ? t("Bravo, modèle reproduit !", "Model matched!")
+            : t(
+                "Il reste une différence. Essaie encore.",
+                "Something differs. Try again.",
+              ),
+        );
+        if (!$("#reveal"))
+          tool(t("Revoir le modèle", "See model"), () => {
+            mode = "free";
+            past = [];
+            redraw(goal);
+          }).id = "reveal";
+        return;
+      }
+      if (courseWon) return;
+      validate.call(check);
+      send("result", {
+        win: courseWon,
+        solo: !usedHelp && !courseHint && courseChecks === 1,
+        round,
+        mode,
+      });
+      if (!courseWon) {
+        usedHelp = true;
+        const tip = document.createElement("p");
+        tip.textContent = steps[courseMission.type];
+        $("#course-feedback").append(tip);
+        return;
+      }
+      undo.disabled = true;
+      $("#course-reset").style.setProperty("display", "none", "important");
+      hint.style.setProperty("display", "none", "important");
+      const next = tool(
+        mode === "sprint" && round < 3
+          ? t("Manche suivante →", "Next round →")
+          : t("Rejouer ↻", "Replay ↻"),
+        () => start(mode, mode === "sprint" && round < 3 ? round + 1 : 1),
+      );
+      next.id = "replay";
+      if (mode !== "sprint" || round === 3)
+        tool(t("Cours suivant →", "Next course →"), () => send("next"));
+      next.focus({ preventScroll: true });
+    };
+    size();
+  }
+  function start(name, r = 1) {
+    mode = name;
+    round = r;
+    past = [];
+    goal = null;
+    usedHelp = false;
+    startCourse(activeCourse.id);
+    decorate();
+    send("round", { mode, round });
+  }
+  for (const type of [
+    "pointerdown",
+    "keydown",
+    "click",
+    "beforeinput",
+    "focusin",
+  ]) {
+    document.addEventListener(
+      type,
+      (e) => {
+        if (courseWon || !e.target.closest("#course-board")) return;
+        if (
+          !past.length ||
+          signature(past.at(-1)) !== signature(courseMission)
+        ) {
+          past.push(clone(courseMission));
+          if (past.length > 40) past.shift();
+        }
+        $("#undo").disabled = false;
+      },
+      true,
+    );
+  }
+  window.addEventListener("message", (e) => {
+    if (e.source !== parent) return;
+    if (e.data === "help") usedHelp = true;
+    if (["play", "sprint", "free"].includes(e.data)) start(e.data);
+  });
+  decorate();
+  send("ready");
+}
 </script></body></html>

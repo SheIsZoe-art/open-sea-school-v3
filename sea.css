@@ -295,3 +295,86 @@ footer {
 .adult .grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
 }
+.gamebar,
+.controls,
+.courseRow,
+.playLink {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.gamebar h1 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  flex: 1;
+}
+.controls button {
+  margin: 0;
+}
+#mission,
+#score {
+  font-size: 0.94em;
+  margin: 0.7rem 0;
+}
+#board,
+dialog iframe {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  border: none;
+  border-radius: 20px;
+  background: white;
+}
+dialog {
+  width: min(1150px, 96%);
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+}
+dialog iframe {
+  height: 74vh;
+}
+dialog::backdrop {
+  background: #032c3cd9;
+}
+.courseRow {
+  padding: 0.45rem 0;
+  border-top: 1px solid #d5e0dc;
+}
+.courseRow button {
+  margin: 0;
+}
+.playLink {
+  flex: 1;
+  justify-content: space-between;
+  text-align: left;
+  background: #e4f6f1;
+  border-color: transparent;
+  gap: 0.6rem;
+}
+.playLink span {
+  flex: 1;
+}
+.playLink b {
+  color: #075852;
+  white-space: nowrap;
+}
+.playLink:hover {
+  border-color: currentColor;
+}
+@media (max-width: 650px) {
+  .courseRow .playLink {
+    flex-basis: 100%;
+  }
+  .controls button {
+    font-size: 0.9em;
+    padding: 0.5rem;
+  }
+  .gamebar h1 {
+    flex-basis: 100%;
+    margin: 0 0 0.4rem;
+  }
+  .gamebar {
+    margin-bottom: 0.5rem;
+  }
+}

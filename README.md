@@ -6,6 +6,19 @@
 
 **English** · Download and extract the archive, open the top-level **index.html**, then choose English. Pick one of ten workshops or open Courses to browse 810 V2 activities. The log stays in the current browser. Use Export before changing device or folder. Importing a full V3 backup replaces the current log after confirmation.
 
+## Alpha 2 · Jouer dès l’entrée
+
+Depuis l’accueil, **Jouer · 810 cours** ouvre les jeux par matière et par âge indicatif. Sélectionne un titre pour agir sur son plateau. Les dix escales ouvrent aussi directement leur exercice. Les aides restent facultatives.
+
+- **Comprendre** affiche le professeur du cours au-dessus du jeu. Fermer la fenêtre retrouve le plateau. Le professeur peut utiliser un autre exemple de la même notion.
+- **Comment jouer ?** donne une piste de manipulation pour chacune des 25 familles. Annuler remonte les derniers états du plateau. Les gestes temporaires, sons et choix d’outils ne sont pas des coups.
+- **Défi** enchaîne trois manches du même cours. Les paramètres varient lorsque le moteur le permet. Une coupe est enregistrée après trois réussites.
+- **Créer à deux** transforme le plateau en jeu de mémoire sur un appareil partagé. Modifie le modèle, montre-le, masque-le, puis passe l’appareil pour qu’il soit reproduit. Ce mode libre ne rapporte aucun point.
+- Changer de mode lance une nouvelle partie. Le carnet V3 conserve les essais validés, victoires, premières réponses sans aide pédagogique et coupes. Les parties en cours ne sont pas enregistrées.
+- Les activités du catalogue utilisent les moteurs de la V2 intégrés dans la V3 via board.js et play.js. Les dix escales gardent leur propre progression en huit étapes.
+
+**English** · Select Play to open a live board. Understand opens a tutor over your current board. Try three rounds for a cup or create a memory challenge for two on the same device. Changing mode starts a new game.
+
 ## Une première séance
 
 1. Dans **Le banquet des marins**, explore les huit cases. Passe à **Corriger Pince** et explique pourquoi un huitième est plus petit qu’un quart du même gâteau.
@@ -26,6 +39,6 @@ L’import V2 récupère les identifiants des missions gagnées ou notées 100 d
 - Node 20+ · `node build.cjs` produit le catalogue et synchronise les manifestes des copies historiques. Point de départ [V2 5211982](https://github.com/SheIsZoe-art/open-sea-school-v2/tree/521198286bf13facf899b7cb75e6ca4be8780106).
 - `npm install` puis `npm test` pour les tests avec Chrome installé. Aucun paquet requis pour jouer.
 - `courses.js` contient les dix fiches bilingues. Dans chaque ligne figurent discipline, personnage, titre, question, trois explications, exemple, erreur, correction, création, début et fin de consigne, transfert. Les interactions et règles sont dans `labs.js`. Les aventures sont dans `app.js` et `voyages.js`. Le rappel libre utilise `recall.js`.
-- Les changements V3 apportés aux copies V2 concernent les liens directs, l’isolation des données, l’ordre de démarrage et quelques traductions. Modifier les sources héritées avec prudence et régénérer le catalogue.
+- Les changements V3 apportés aux copies V2 concernent les plateaux intégrés, les liens directs, l’isolation des données, l’ordre de démarrage et quelques traductions. Modifier les sources héritées avec prudence et régénérer le catalogue.
 
 [État de la feuille de route et protocole de validation](ROADMAP.md). Prototype pédagogique à relire. Aucune accréditation, certification d’accessibilité ou efficacité pédagogique démontrée.
