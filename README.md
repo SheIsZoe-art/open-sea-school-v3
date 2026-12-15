@@ -6,9 +6,15 @@
 
 **English** · Download and extract the archive, open the top-level **index.html**, then choose English. Pick one of ten workshops or open Courses to browse 810 V2 activities. The log stays in the current browser. Use Export before changing device or folder. Importing a full V3 backup replaces the current log after confirmation.
 
-## Alpha 2 · Jouer dès l’entrée
+## Alpha 3 · Retour sur le campus
 
-Depuis l’accueil, **Jouer · 810 cours** ouvre les jeux par matière et par âge indicatif. Sélectionne un titre pour agir sur son plateau. Les dix escales ouvrent aussi directement leur exercice. Les aides restent facultatives.
+Choisis une tranche d’âge facultative et touche une des neuf matières illustrées. Le catalogue présente dix jeux à la fois et garde les filtres au retour du plateau. Sur téléphone, ouvre **Menu** pour retrouver les dix escales, les aventures et le carnet. Le bouton **Rejouer** démarre une nouvelle partie du dernier cours consulté.
+
+Les dessins du campus et du capitaine dans art/ et les vignettes dans illustrations.js reprennent les illustrations de KETH / BEKW-code intégrées à la V2. Les modes sans décor et adulte restent disponibles dans Mon confort.
+
+## Jouer dès l’entrée
+
+Depuis l’accueil, **Voir les 810 jeux** ouvre les jeux par matière et par âge indicatif. Sélectionne un titre pour agir sur son plateau. Les dix escales ouvrent aussi directement leur exercice. Les aides restent facultatives.
 
 - **Comprendre** affiche le professeur du cours au-dessus du jeu. Fermer la fenêtre retrouve le plateau. Le professeur peut utiliser un autre exemple de la même notion.
 - **Comment jouer ?** donne une piste de manipulation pour chacune des 25 familles. Annuler remonte les derniers états du plateau. Les gestes temporaires, sons et choix d’outils ne sont pas des coups.

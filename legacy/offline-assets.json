@@ -1,5 +1,5 @@
 {
-  "version": "9f0b1474d36de1cd",
+  "version": "1d6010ac968de7cf",
   "assets": [
     {
       "url": "index.html",
@@ -94,8 +94,8 @@
     {
       "url": "fr/OPEN-SEA-SCHOOL.html",
       "group": "core",
-      "bytes": 1784165,
-      "sha256": "ab2f4a31c01590a6111670ff67c486a1684aae2163b358d0a94e556974f6bf4c"
+      "bytes": 1785349,
+      "sha256": "6e870c50f310aff75d2d4b6dbf59be847241e0cbe24a964102c1614cc4d65075"
     },
     {
       "url": "fr/PRINTABLE-LESSON-CARDS.html",
@@ -190,8 +190,8 @@
     {
       "url": "en/OPEN-SEA-SCHOOL.html",
       "group": "core",
-      "bytes": 1352694,
-      "sha256": "82eb37120afe346e23cafae8501db0d9a05d76419217b4b91b0ca7a318600f05"
+      "bytes": 1353878,
+      "sha256": "7060481fef9a1224e80a4d6341dd1eb27c98704410be899f622e3e054e037529"
     },
     {
       "url": "en/PRINTABLE-LESSON-CARDS.html",

@@ -19,8 +19,18 @@ const url = require("node:url").pathToFileURL(
       const result = await p.evaluate((l) => {
         data.lang = l;
         const issues = [];
+        for (const m of catalog[l]) {
+          const svg = courseThumbnail(m);
+          if (
+            !svg.includes("<svg") ||
+            svg.includes("undefined") ||
+            svg.includes("NaN")
+          )
+            issues.push(m.id);
+        }
         for (const name of [
           "home",
+          "workshops",
           "library",
           "classroom",
           "studio",
@@ -32,6 +42,16 @@ const url = require("node:url").pathToFileURL(
           if (document.documentElement.scrollWidth > 375) issues.push(name);
         }
 
+        go("library");
+        for (let g = 0; g < 9; g++)
+          for (const subject of subjects.slice(0, 9)) {
+            $("age").value = String(g);
+            $("sub").value = subject;
+            search();
+            if (document.querySelectorAll(".playLink").length !== 10)
+              issues.push([g, subject]);
+          }
+        clearFilters();
         for (let i = 0; i < 10; i++) {
           if (list()[i].length !== 14) issues.push(list()[i][0]);
           for (let s = 0; s < 8; s++) {
@@ -86,7 +106,7 @@ const url = require("node:url").pathToFileURL(
       $("front").value = "<img src=x>";
       $("back").value = "&";
       document.querySelector("form button").click();
-      if (document.querySelector("img") || !data.cards.length)
+      if (document.querySelector("#app img") || !data.cards.length)
         throw Error("card");
       await restore(
         new File(

@@ -11,6 +11,7 @@ function stats(m) {
 }
 function launch(i) {
   currentIndex = i;
+  data.notes["last-" + data.lang] = currentGame().id;
   playMode = "play";
   go("game");
 }
@@ -71,9 +72,14 @@ function game() {
   return (
     '<div class="gamebar">' +
     btn(tr("← Cours", "← Courses"), "go('library')") +
-    "<h1>" +
-    esc(m.title) +
-    '</h1></div><div class="controls">' +
+    courseThumbnail(m) +
+    "<div><small>" +
+    list()[subjects.indexOf(m.s)][0] +
+    " · " +
+    ages(m.g) +
+    "</small><h1>" +
+    esc(shortTitle(m)) +
+    '</h1></div></div><div class="controls">' +
     [
       tr("Jouer", "Play"),
       tr("Défi · 3 manches", "3-round challenge"),
@@ -83,7 +89,7 @@ function game() {
         btn(label, "switchBoard('" + ["play", "sprint", "free"][i] + "')", !i),
       )
       .join("") +
-    btn(tr("Comprendre", "Understand"), "showTutor()") +
+    btn(art("captain") + tr("Comprendre", "Understand"), "showTutor()") +
     "</div><div id=mission role=status>" +
     tr("Préparation du plateau…", "Preparing the board…") +
     '</div><dialog id=tutor><button onclick="this.parentElement.close()">' +
@@ -139,6 +145,7 @@ function updateBar(round) {
         playMode === ["play", "sprint", "free"][i],
       ),
     );
+  $("mission").hidden = playMode === "play";
   $("mission").textContent =
     playMode === "sprint"
       ? tr("Manche ", "Round ") +
@@ -195,20 +202,3 @@ window.addEventListener("message", (e) => {
     $("score").textContent = statsText(m);
   }
 });
-function gameRow(m) {
-  const index = catalog[data.lang].indexOf(m);
-  const [, wins, , cups] = stats(m);
-  return (
-    '<div class="courseRow"><button class="playLink" onclick="launch(' +
-    index +
-    ')"><span>' +
-    esc(m.title) +
-    (wins ? " ✓" : data.legacy.includes(m.id) ? " ✓ V2" : "") +
-    (cups ? " 🏆" : "") +
-    "</span><b>▶ " +
-    tr("Jouer", "Play") +
-    "</b></button>" +
-    btn(tr("Rappel libre", "Recall practice"), "recall(" + index + ")") +
-    "</div>"
-  );
-}

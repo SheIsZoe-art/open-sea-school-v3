@@ -9,8 +9,10 @@ for (const l of ["fr", "en"]) {
   if (modules.length !== 810 || new Set(modules.map((x) => x.id)).size !== 810)
     throw Error(l);
   catalog[l] = modules.map(
-    ({ id, s, g, title, lesson, example, activity }) => ({
+    ({ id, s, g, k, gameSpec, title, lesson, example, activity }) => ({
       id,
+      k,
+      type: gameSpec?.type || "",
       s,
       g,
       title,

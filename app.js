@@ -57,8 +57,11 @@ const stages = () =>
     "Question|Explore|Understand|Correct Claw|Solo challenge|Apply|Create|Review",
   ).split("|");
 function go(p) {
+  const previous = page;
   page = p;
+  rememberPage(previous !== page);
   render();
+  if (previous === "game" && page === "library") focusCourse();
 }
 function lesson(i, s = 1) {
   id = i;
@@ -73,25 +76,10 @@ function render() {
   document.body.className = Object.keys(data.prefs)
     .filter((k) => data.prefs[k])
     .join(" ");
-  $("nav").innerHTML =
-    btn("⚓ Open Sea School", "go('home')") +
-    ["library", "quest", "studio", "classroom", "log", "comfort"]
-      .map((p, i) =>
-        btn(
-          tr(
-            ["Cours", "Aventures", "Atelier", "Classe", "Carnet", "Confort"][i],
-            ["Courses", "Quests", "Studio", "Class", "Log", "Comfort"][i],
-          ),
-          "go('" + p + "')",
-          page === p,
-        ),
-      )
-      .join("") +
-    btn(
-      tr("English", "Français"),
-      "filters=['','',''];data.lang=tr('en','fr');resetLab();render()",
-    );
+  $("nav").innerHTML = menu();
+  document.body.dataset.view = page;
   $("app").innerHTML = {
+    workshops,
     home,
     lesson: teach,
     game,
@@ -108,52 +96,6 @@ function render() {
   }
   $("app").focus();
   window.scrollTo(0, 0);
-}
-function home() {
-  const due = list().findIndex((_, i) => record(i).due <= Date.now());
-  return (
-    '<section class="hero"><small>OPEN SEA SCHOOL　/　03</small><h1>' +
-    tr("L’Archipel des savoirs", "The learning islands") +
-    "</h1><p>" +
-    tr(
-      "Choisis une escale ou pars en mission avec ton équipage.",
-      "Choose a port or set sail with your crew.",
-    ) +
-    "</p>" +
-    btn(tr("Jouer · 810 cours →", "Play · 810 courses →"), "go('library')") +
-    btn(tr("Île Émeraude", "Emerald Island"), "go('quest')") +
-    (due >= 0
-      ? btn(
-          tr("Réviser · ", "Review · ") + list()[due][0],
-          "lesson(" + due + ",7)",
-        )
-      : "") +
-    '</section><div class="row"><h2>' +
-    tr("Les dix escales", "Ten ports") +
-    "</h2>" +
-    btn(tr("Vue liste", "List view"), 'pref("compact")', !!data.prefs.compact) +
-    '</div><div class="grid">' +
-    list()
-      .map(
-        ([subject, guide, title], i) =>
-          '<button class="island" onclick="lesson(' +
-          i +
-          ')"><small>' +
-          String(i + 1).padStart(2, "0") +
-          "　" +
-          subject +
-          "</small><b>" +
-          title +
-          "</b><span>" +
-          (data.prefs.adult ? "" : guide + " · ") +
-          levels()[record(i).level] +
-          "</span></button>",
-      )
-      .join("") +
-    "</div><p>" +
-    btn(tr("Tous les jeux →", "All games →"), "go('library')") +
-    "</p>"
-  );
 }
 function help() {
   const c = course();
@@ -260,6 +202,7 @@ function teach() {
       c[6] +
       "</p></dialog>";
   return (
+    art("captain", "lessonMascot") +
     "<small>" +
     c[0] +
     (data.prefs.adult ? "" : "　/　" + c[1]) +
@@ -300,13 +243,13 @@ function dueText(r) {
 }
 function library() {
   return (
+    "<div class=banner>" +
+    art("captain") +
     "<h1>" +
     tr("Choisis ton jeu", "Choose a game") +
-    '</h1><a href="legacy/' +
-    data.lang +
-    '/index.html">' +
-    tr("École, manuels et ateliers V2", "V2 school, guides and workshops") +
-    "</a><article><label>" +
+    "</h1>" +
+    btn(tr("Tout afficher", "Show all"), "clearFilters()") +
+    "</div><article class=shelf><div class=filters><label>" +
     tr("Rechercher", "Search") +
     ' <input id=q type=search oninput=search()></label><select aria-label="Discipline" id=sub onchange=search()><option value="">' +
     tr("Toutes les matières", "All subjects") +
@@ -323,11 +266,13 @@ function library() {
       (_, i) =>
         "<option value=" + i + ">" + (6 + i) + "–" + (7 + i) + "</option>",
     ).join("") +
-    "</select><p id=count role=status></p><div id=results></div></article>"
+    "</select></div><p id=count role=status></p><div id=results></div></article>"
   );
 }
 function search() {
-  filters = ["q", "sub", "age"].map((k) => $(k).value);
+  const next = ["q", "sub", "age"].map((k) => $(k).value);
+  if (next.some((x, i) => x !== filters[i])) offset = 0;
+  filters = next;
   const norm = (s) =>
     s
       .toLowerCase()
@@ -336,13 +281,13 @@ function search() {
   const rows = catalog[data.lang].filter(
     (m) =>
       (!$("sub").value || m.s === $("sub").value) &&
-      (!$("age").value || m.g === $("age").value) &&
+      (!$("age").value || m.g === Number($("age").value)) &&
       norm(m.title + " " + m.lesson).includes(
         norm($("q").value.trim()).replace(/([a-z]{4,})s$/, "$1"),
       ),
   );
-  $("count").textContent = rows.length + " / 810";
-  $("results").innerHTML = rows.map(gameRow).join("");
+  pageResults(rows);
+  rememberPage();
 }
 function comfort() {
   return (

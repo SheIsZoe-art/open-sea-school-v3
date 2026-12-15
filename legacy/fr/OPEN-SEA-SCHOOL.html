@@ -1074,6 +1074,13 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
  .quest-statement{font:bold 1.17rem/1.45 system-ui!important;margin:0 auto 12px!important;text-align:center;padding:6px!important}
  #course-board{margin:auto;max-width:100%;overflow-x:auto}
  #tools button{font:600 1rem system-ui;border:1px solid #588680;color:#134e49;background:#effaf8;border-radius:12px;padding:10px;min-height:44px}
+
+ #course-board .game-help,#course-board .board-caption,.drop-count{font-size:1rem!important;line-height:1.55!important;color:#163f4b!important}
+ .course-body{border:0!important;padding:10px!important}
+ .quest-statement{background:#fff1cf!important;border-radius:14px;padding:12px!important;font-weight:600!important}
+ .course-actions .btn,#tools button{border-radius:14px!important;font-size:1rem!important}
+ #course-check{background:#b54122!important;color:white!important}
+ @media(max-width:600px){.course-body{padding:5px!important}.drop-zones .piece{min-width:40px!important;padding:5px!important}.drop-zone{padding:6px!important}.quest-statement{font-size:1rem!important}}
  #tools button:disabled{opacity:.55}
  .course-actions .btn{flex:auto!important;width:auto!important;max-width:100%;white-space:normal!important}
  .big{font-size:125%}.spaced body{letter-spacing:.08em}.strong body{filter:contrast(1.35)}
@@ -1142,6 +1149,13 @@ debug|Suis les instructions dans l’ordre et repère la première étape où le
     $("#course-board").focus({ preventScroll: true });
   }
   function decorate() {
+    if(fr&&activeCourse.id==="math-0"&&courseMission.counts?.length===1){
+     $(".quest-statement").textContent="Mets "+courseMission.counts[0]+" coquillages dans le seau. Laisse les autres dans le panier."
+    }
+    const helpText=$("#course-board .game-help")
+    if(helpText&&["distribute","sort","order"].includes(courseMission.type)){
+     helpText.textContent=t("Fais glisser une pièce ou touche-la puis choisis sa destination.","Drag a piece or select it and then choose its destination.")
+    }
     const tools = document.createElement("div");
     tools.id = "tools";
     $(".course-actions").after(tools);
