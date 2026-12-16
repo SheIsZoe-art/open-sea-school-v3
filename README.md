@@ -56,3 +56,11 @@ L’import V2 récupère les identifiants des missions gagnées ou notées 100 d
 - Les changements V3 apportés aux copies V2 concernent les plateaux intégrés, les liens directs, l’isolation des données, l’ordre de démarrage et quelques traductions. Modifier les sources héritées avec prudence et régénérer le catalogue.
 
 [État de la feuille de route et protocole de validation](ROADMAP.md). Prototype pédagogique à relire. Aucune accréditation, certification d’accessibilité ou efficacité pédagogique démontrée.
+
+## Port Mirabelle
+
+[Essayer la version pilote](renaissance/index.html). Les trois jeux abordent les fractions, la réflexion de la lumière et le calcul mental. Gagnez un fanion par lieu puis ouvrez le carnet pour allumer les lanternes. Les coquillages servent à meubler la maison.
+
+Pour jouer hors connexion, décompressez l’archive et ouvrez `renaissance/index.html` dans un navigateur récent. La sauvegarde locale dépend du navigateur et peut être indisponible en navigation privée ou depuis un fichier local. Les résultats restent distincts de ceux du campus.
+
+Switch to English in the island menu. Play without timers using the calm oven and turn-based sailing. The island has its own local save.

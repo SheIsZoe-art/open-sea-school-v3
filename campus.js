@@ -96,6 +96,7 @@ function home() {
     "</div>" +
     art("island") +
     "</section>" +
+    '<a href="renaissance/index.html" style="display:inline-block;margin:12px 0;padding:12px 20px;border-radius:20px;background:#104957;color:white;font-weight:bold">' + tr("Jouer à Port Mirabelle →","Play Port Mirabelle →") + "</a>" +
     Bay.invite() +
     (last >= 0
       ? btn(
